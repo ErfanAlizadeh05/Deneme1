@@ -1,0 +1,33 @@
+﻿@using SoftLanding.Models
+@model CreateTeamVM
+
+<div class="card-body">
+    <h4 class="card-title">Create form</h4>
+    <form class="forms-sample" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="Photo">Photo </label>
+            <input asp-for="Photo"  class="form-control" accept="image/*">
+            <span asp-validation-for="Photo" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Name">Name </label>
+            <input asp-for="Name" class="form-control" placeholder="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="ProfessionID">Profession </label>
+            <select asp-for="ProfessionID" class="form-control" asp-items="new SelectList(Model.professions, nameof(Profession.Id), nameof(Profession.Name))">
+                <option selected disabled>-- Select Profession --</option>
+            </select>
+            <span asp-validation-for="ProfessionID" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Descriptiom">Descriptiom </label>
+            <textarea asp-for="Descriptiom" class="form-control" placeholder="Descriptiom"></textarea>
+            <span asp-validation-for="Descriptiom" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary me-2">Submit</button>
+        <button class="btn btn-light">Cancel</button>
+    </form>
+</div>
+
